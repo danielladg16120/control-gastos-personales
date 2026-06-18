@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Web de Control de Gastos Personales</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>Sistema Web de Control de Gastos Personales</h1>
+    <p>Aplicación web para registrar, consultar y controlar gastos personales.</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#registro">Registrar Gasto</a>
+    <a href="#lista">Lista de Gastos</a>
+    <a href="#resumen">Resumen</a>
+</nav>
+
+<main>
+    <section id="inicio">
+        <h2>Inicio</h2>
+        <p>
+            Este sistema permite llevar un control sencillo de los gastos personales,
+            registrando la descripción, categoría, monto y fecha de cada gasto.
+        </p>
+    </section>
+
+    <section id="registro">
+        <h2>Registrar nuevo gasto</h2>
+
+        <form id="formulario">
+            <label>Descripción del gasto:</label>
+            <input type="text" id="descripcion" placeholder="Ejemplo: Almuerzo" required>
+
+            <label>Categoría:</label>
+            <select id="categoria" required>
+                <option value="">Seleccione una categoría</option>
+                <option value="Comida">Comida</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Estudios">Estudios</option>
+                <option value="Ropa">Ropa</option>
+                <option value="Salud">Salud</option>
+                <option value="Otros">Otros</option>
+            </select>
+
+            <label>Monto:</label>
+            <input type="number" id="monto" placeholder="Ejemplo: 25000" required>
+
+            <label>Fecha:</label>
+            <input type="date" id="fecha" required>
+
+            <button type="submit">Guardar gasto</button>
+        </form>
+
+        <p id="mensaje"></p>
+    </section>
+
+    <section id="lista">
+        <h2>Lista de gastos</h2>
+
+        <input type="text" id="buscar" placeholder="Buscar gasto...">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Categoría</th>
+                    <th>Monto</th>
+                    <th>Fecha</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="tablaGastos"></tbody>
+        </table>
+    </section>
+
+    <section id="resumen">
+        <h2>Resumen de gastos</h2>
+
+        <div class="resumen">
+            <div class="card">
+                <h3>Total gastado</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Cantidad de gastos</h3>
+                <p id="cantidad">0</p>
+            </div>
+        </div>
+
+        <div class="botones">
+            <button onclick="limpiarTodo()">Eliminar todos los gastos</button>
+            <button onclick="exportarDatos()">Exportar datos</button>
+            <button onclick="modoOscuro()">Modo oscuro</button>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Proyecto Grupal - Aplicaciones y Programación Web</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
